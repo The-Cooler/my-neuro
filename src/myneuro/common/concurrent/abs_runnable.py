@@ -22,7 +22,7 @@ class AsyncRunnable:
 
     def activate_check(self):
         if not self._activate:
-            raise RuntimeError("This runnable object is not activated. Call `start()` first.")
+            raise RuntimeError("此可运行对象未激活，请先调用 `start()`。")
 
     @abstractmethod
     async def stop(self):
@@ -46,7 +46,7 @@ class ThreadRunnable:
 
     def activate_check(self):
         if not self._activate:
-            raise RuntimeError("This runnable object is not activated. Call `start()` first.")
+            raise RuntimeError("此可运行对象未激活，请先调用 `start()`。")
 
     @abstractmethod
     def stop(self):

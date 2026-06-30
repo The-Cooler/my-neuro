@@ -27,7 +27,7 @@ class SystemConfig(BaseModel):
                                             description='🧪 实验性功能：基于情感、相关性和安全性自动对对话历史条目进行评分和过滤。')
 
 
-class ZerolanLiveRobotConfig(BaseModel):
+class MyNeuroConfig(BaseModel):
     pipeline: PipelineConfig = Field(default=PipelineConfig(),
                                      description="流水线配置。\n"
                                                  "流水线是连接 `ZerolanCore` 的关键，\n"

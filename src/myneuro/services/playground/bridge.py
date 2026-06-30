@@ -67,7 +67,7 @@ class PlaygroundBridge(ZerolanProtocolWsServer):
             self._on_update_gameobjects_info(protocol.data)
 
     def _on_client_hello(self):
-        logger.info(f"发现 ZerolanPlayground 客户端，准备连接...")
+        logger.info(f"发现 Playground 客户端，准备连接...")
         server_hello = ServerHello(ws_port=_config.service.playground.port,
                                    res_port=_config.service.res_server.port)
         logger.debug(server_hello.model_dump_json())
@@ -113,7 +113,7 @@ class PlaygroundBridge(ZerolanProtocolWsServer):
         :param model_dir:
         :param bot_display_name:
         """
-        assert os.path.exists(model_dir) and os.path.isdir(model_dir), f"{model_dir} is not a directory"
+        assert os.path.exists(model_dir) and os.path.isdir(model_dir), f"不是目录：{model_dir}"
         file_id = self.live2d_models.get(model_dir, None)
 
         if file_id is None:

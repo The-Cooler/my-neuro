@@ -71,7 +71,7 @@ class ASRSyncPipeline(CommonModelPipeline):
 
             return files, data
         else:
-            raise ValueError("Can not convert query.")
+            raise ValueError("无法转换查询对象。")
 
     def parse_prediction(self, json_val: str) -> ASRPrediction:
         return ASRPrediction.model_validate_json(json_val)

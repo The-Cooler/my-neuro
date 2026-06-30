@@ -18,7 +18,7 @@ class ModelManager:
                 filepath = os.path.join(root, file)
                 file_info = get_file_info(filepath)
                 self._model_files[file_info.file_id] = file_info
-                logger.info(f"{file_info.file_name} is registered as {file_info.file_id}")
+                logger.info(f"{file_info.file_name} 已注册为 {file_info.file_id}")
 
     def get_files(self) -> List[dict]:
         files = []

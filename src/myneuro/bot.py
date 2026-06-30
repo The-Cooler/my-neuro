@@ -39,7 +39,7 @@ from myneuro.pipeline.ocr.ocr_sync import avg_confidence, stringify
 _config = get_config()
 
 
-class ZerolanLiveRobot(BaseBot):
+class MyNeuroBot(BaseBot):
     def __init__(self):
         super().__init__()
         self.cur_lang = Language.ZH
@@ -51,10 +51,10 @@ class ZerolanLiveRobot(BaseBot):
         self.enable_split_by_punc = _config.system.enable_clause_split
         self.subtitles_queue = Queue()
         self.init()
-        logger.info("🤖 Zerolan Live Robot：服务初始化成功。")
+        logger.info("🤖 MyNeuro：服务初始化成功。")
 
     async def start(self):
-        logger.info("🤖 Zerolan Live Robot：运行中...")
+        logger.info("🤖 MyNeuro：运行中...")
         async with asyncio.TaskGroup() as tg:
             tg.create_task(emitter.start())
             if self.model_manager is not None:
@@ -129,7 +129,7 @@ class ZerolanLiveRobot(BaseBot):
         @emitter.on(EventKeyRegistry.Playground.CONNECTED)
         def on_playground_connected(_):
             self.mic.pause()
-            logger.info("ZerolanPlayground 客户端已连接，关闭本地麦克风。")
+            logger.info("Playground 客户端已连接，关闭本地麦克风。")
             if self.playground:
                 self.playground.load_live2d_model(
                     bot_id=self.bot_id,
@@ -141,7 +141,7 @@ class ZerolanLiveRobot(BaseBot):
         @emitter.on(EventKeyRegistry.Playground.DISCONNECTED)
         def on_playground_disconnected(_):
             # self.vad.resume()
-            # logger.info("Because ZerolanPlayground client disconnected, open the local microphone.")
+            # logger.info("Because Playground client disconnected, open the local microphone.")
             pass
 
         @emitter.on(EventKeyRegistry.Device.KEYBOARD_HOTKEY_PRESS)

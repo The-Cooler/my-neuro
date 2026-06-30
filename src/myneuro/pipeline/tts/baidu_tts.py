@@ -15,7 +15,7 @@ def _aue_to_str(aue: int) -> str:
     }
 
     if aue not in format_map:
-        raise ValueError(f"Invalid aue value: {aue}")
+        raise ValueError(f"无效的 aue 值：{aue}")
 
     result = format_map[aue]
     return result
@@ -29,7 +29,7 @@ def _str_to_aue(type: str):
     }
 
     if type not in format_map:
-        raise ValueError(f"Invalid aue value: {type}")
+        raise ValueError(f"无效的 aue 值：{type}")
 
     result = format_map[type]
     return result
@@ -67,7 +67,7 @@ class BaiduTTSPipeline:
             'Accept': '*/*'
         }
         if self._access_token is None:
-            raise ValueError("Access token should not be None.")
+            raise ValueError("Access token 不能为 None。")
         aue = _str_to_aue(query.audio_type)
         payload = {
             'tex': query.text,
@@ -93,14 +93,14 @@ class BaiduTTSPipeline:
             # Response is text/JSON - likely an error
             error_data = response.json()
             error = BaiduTTSError(**error_data)
-            logger.error(f"Error message received: {error_data}")
+            logger.error(f"收到错误消息：{error_data}")
             raise Exception(error)
         elif content_type.startswith('audio/') or 'audio' in content_type:
             # Response is audio data - proceed normally
             prediction = TTSPrediction(wave_data=response.content, audio_type=_aue_to_str(aue))
             return prediction
         else:
-            raise ValueError(f"Unsupported content type: {content_type}")
+            raise ValueError(f"不支持的内容类型：{content_type}")
 
     def stream_predict(self, *args, **kwargs):
-        raise NotImplementedError("Baidu stream TTS is not supported.")
+        raise NotImplementedError("百度流式 TTS 不支持。")

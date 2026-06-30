@@ -42,7 +42,7 @@ class ConfigFileGenerator:
                     self._yaml_str += self._get_indent(depth) + f"{field_name}: {field_val}\n"
 
     def _get_header(self):
-        generated_info = f"# This file was generated at {get_time_iso_string()} #"
+        generated_info = f"# 此文件生成于 {get_time_iso_string()} #"
         header = "#" * len(generated_info) + "\n" \
                  + generated_info + "\n" \
                  + "#" * len(generated_info) + "\n"

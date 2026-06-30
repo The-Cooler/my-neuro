@@ -21,7 +21,7 @@ class Live2DViewer(ThreadRunnable):
     def __init__(self, config: Live2DViewerConfig):
         super().__init__()
         self._model_path: str = config.model3_json_file
-        assert os.path.exists(self._model_path), f'The specified Live2D model file does not exist: {self._model_path}'
+        assert os.path.exists(self._model_path), f'指定的 Live2D 模型文件不存在：{self._model_path}'
         self._canvas: Live2DCanvas | None = None
         self._audios: Queue[Path] = Queue()
         self._sync_lip_loop_thread: KillableThread = KillableThread(target=self._sync_lip_loop, daemon=True)

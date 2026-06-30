@@ -12,18 +12,18 @@ class LimitList(list):
 
     def __setitem__(self, index, value):
         if index >= len(self):
-            raise IndexError("List assignment index out of range")
+            raise IndexError("列表赋值索引超出范围")
         super().__setitem__(index, value)
 
     def __delitem__(self, index):
         if index >= len(self):
-            raise IndexError("List assignment index out of range")
+            raise IndexError("列表赋值索引超出范围")
         super().__delitem__(index)
 
 
     def insert(self, index, item):
         if index > len(self):
-            raise IndexError("List assignment index out of range")
+            raise IndexError("列表赋值索引超出范围")
         if len(self) + 1 > self.maxsize:
             super().pop(0)
         super().insert(index, item)

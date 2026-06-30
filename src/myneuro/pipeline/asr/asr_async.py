@@ -16,7 +16,7 @@ def _parse_asr_query(query: ASRQuery) -> Dict[str, BinaryIO | str]:
     if os.path.exists(query.audio_path):
         data['audio'] = open(query.audio_path, 'rb')
     else:
-        logger.warning(f'Assume the remote server must have such file: {query.audio_path}')
+        logger.warning(f'假定远程服务器已存在此文件：{query.audio_path}')
 
     return data
 

@@ -33,7 +33,7 @@ class Live2DCanvas(OpenGLCanvas):
         if is_live2d_py_version_less_than("6.0"):
             live2d.glewInit()
         else:
-            raise NotImplementedError("Unsupported `live2d-py` version detected. Version 5.0 is required")
+            raise NotImplementedError("检测到不支持的 live2d-py 版本，需要 5.0 版本")
         self.model = live2d.LAppModel()
         if live2d.LIVE2D_VERSION == 3:
             self.model.LoadModelJson(self._model_path)

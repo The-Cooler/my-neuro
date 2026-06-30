@@ -72,7 +72,7 @@ class FileSystem:
         :param tgt_dir_name: Target directory name to find.
         :return: Path if found, else None
         """
-        assert os.path.exists(dir_path), f"{dir_path} doesn't exist."
+        assert os.path.exists(dir_path), f"目录不存在：{dir_path}"
         for dirpath, dirnames, filenames in os.walk(dir_path):
             for dirname in dirnames:
                 if tgt_dir_name in dirname:

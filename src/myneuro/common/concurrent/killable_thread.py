@@ -55,7 +55,7 @@ class KillableThread(threading.Thread):
                                                          ctypes.py_object(ThreadKilledError))
         if res > 1:
             ctypes.pythonapi.PyThreadState_SetAsyncExc(thread_id, 0)
-            raise ThreadCanNotBeKilledError('Exception raise failure')
+            raise ThreadCanNotBeKilledError('异常抛出失败')
         self._killed = True
 
     def kill_with_gil_held(self):

@@ -22,7 +22,7 @@ class SmartMicrophone(ThreadRunnable):
         """
         super().__init__()
         self._enable_vad = enable_vad
-        assert frame_duration in [10, 20, 30], f"A frame must be either 10, 20, or 30 ms in duration!"
+        assert frame_duration in [10, 20, 30], "帧时长必须为 10、20 或 30 毫秒！"
 
         # Audio parameters
         self._format = pyaudio.paInt16

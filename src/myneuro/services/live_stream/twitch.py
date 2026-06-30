@@ -29,9 +29,9 @@ class TwitchService(AsyncRunnable):
         TODO: Need test!
         """
         super().__init__()
-        assert not is_blank(config.channel_id), f"No channel_id provided."
-        assert not is_blank(config.app_id), f"No app_id provided."
-        assert not is_blank(config.app_secret), f"No app_secret provided."
+        assert not is_blank(config.channel_id), "未提供 channel_id。"
+        assert not is_blank(config.app_id), "未提供 app_id。"
+        assert not is_blank(config.app_secret), "未提供 app_secret。"
         self._target_channel: str = config.channel_id
         self._app_id: str = config.app_id
         self._app_secret: str = config.app_secret

@@ -9,7 +9,7 @@ from myneuro.pipeline.vla.showui.config import ShowUIConfig
 class ShowUIAsyncPipeline(BaseAsyncPipeline):
     def __init__(self, config: ShowUIConfig):
         super().__init__(base_url=get_base_url(config.predict_url))
-        assert str(config.model_id) == VLAModelIdEnum.ShowUI.value, f"Model ID is wrong."
+        assert str(config.model_id) == VLAModelIdEnum.ShowUI.value, "模型ID错误。"
         self._model_id: VLAModelIdEnum = VLAModelIdEnum.ShowUI
         self._predict_endpoint = "/vla/showui/predict"
 

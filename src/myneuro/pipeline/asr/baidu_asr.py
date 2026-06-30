@@ -32,7 +32,7 @@ class BaiduASRPipeline:
 
     @typechecked
     def predict(self, query: ASRQuery):
-        assert os.path.exists(query.audio_path), f"{query.audio_path} does not exist!"
+        assert os.path.exists(query.audio_path), f"音频文件不存在：{query.audio_path}"
         assert self._access_token is not None
         url = "https://vop.baidu.com/server_api"
 

@@ -12,7 +12,7 @@ if not is_headless():
         from pynput import keyboard
         from pynput.keyboard import Key, KeyCode
     except:
-        raise ImportError(f'Pynput not installed, please try "pip install pynput" to solve this problem.')
+        raise ImportError('未安装 pynput，请尝试 "pip install pynput" 安装。')
 
 """
 Keyborad 函数只监听所有特定的按键, 并触发控制函数 hotkey_handler
@@ -23,9 +23,9 @@ class SmartKeyboard(ThreadRunnable):
         super().__init__()
         self._hotkeys = set()
         for string in hotkeys:
-            assert type(string) is str, "hotkeys must be string type"
+            assert type(string) is str, "快捷键必须是字符串类型"
             if string in self._hotkeys:
-                assert False, "some hotkeys are set to be the same, please check your config.yaml setting"
+                assert False, "存在重复的快捷键设置，请检查 config.yaml 配置"
             self._hotkeys.add(self.str_to_key(string))
         self._current_hotkey: Union[Key, KeyCode] = None
         self._toggle_debounce: bool = False   # 防抖
@@ -73,11 +73,11 @@ class SmartKeyboard(ThreadRunnable):
     @staticmethod
     def str_to_key(s: str) -> Union[Key, KeyCode]:
         if not isinstance(s, str):
-            raise TypeError("hotkey must be str")
+            raise TypeError("快捷键必须是字符串类型")
 
         s = s.strip()
         if not s:
-            raise ValueError("hotkey string is empty")
+            raise ValueError("快捷键字符串为空")
 
         # 不允许传 "Key.f8" 这种写法
         # if s.lower().startswith("key."):
@@ -92,8 +92,7 @@ class SmartKeyboard(ThreadRunnable):
             return KeyCode.from_char(s)
 
         raise ValueError(
-            f"Unknown key: {s!r}. "
-            f"Try one of Key names like: {', '.join(list(Key.__members__.keys())[:20])} ..."
+            f"未知按键：{s!r}。可用的按键名如：{', '.join(list(Key.__members__.keys())[:20])} ..."
         )
     
     @staticmethod

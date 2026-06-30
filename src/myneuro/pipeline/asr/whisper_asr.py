@@ -39,8 +39,8 @@ class WhisperASRPipeline:
         :param query: ASR query containing audio path and metadata.
         :return: ASR prediction with transcript.
         """
-        assert os.path.exists(query.audio_path), f"{query.audio_path} does not exist!"
-        assert self._api_key is not None and self._api_key != "", "API key must be provided!"
+        assert os.path.exists(query.audio_path), f"音频文件不存在：{query.audio_path}"
+        assert self._api_key is not None and self._api_key != "", "必须提供 API key！"
 
         # Prepare multipart/form-data
         data = {

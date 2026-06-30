@@ -28,7 +28,7 @@ def convert_pipeline_query(message: BaseMessage):
     elif isinstance(message, ToolMessage):
         return Conversation(role=RoleEnum.function, content=message.content, metadata=None)
     else:
-        raise NotImplementedError(f"{type(message)} is not supported.")
+        raise NotImplementedError(f"不支持的消息类型：{type(message)}")
 
 
 class LangChainAdaptedLLM(BaseChatModel):
@@ -74,7 +74,7 @@ class LangChainAdaptedLLM(BaseChatModel):
             **kwargs: Any,
     ) -> str:
         if stop is not None:
-            raise ValueError("stop kwargs are not permitted.")
+            raise ValueError("不允许使用 stop 关键字参数。")
         prediction = self._pipeline.predict(LLMQuery(
             text=prompt,
             history=[]

@@ -62,7 +62,7 @@ def get_audio_real_format(audio: bytes | str | Path) -> str:
         with open(audio, "rb") as f:
             audio_bytes = f.read()
     else:
-        raise TypeError("audio must be bytes or str type.")
+        raise TypeError("音频必须是 bytes 或 str 类型。")
 
     if audio_bytes.startswith(b'RIFF') and audio_bytes.find(b'WAVE') != -1:
         return AudioFileType.WAV
@@ -75,7 +75,7 @@ def get_audio_real_format(audio: bytes | str | Path) -> str:
     elif len(audio_bytes) > 0:
         return AudioFileType.RAW
     else:
-        raise NotImplementedError("Unknown audio format.")
+        raise NotImplementedError("未知音频格式。")
 
 
 @typechecked

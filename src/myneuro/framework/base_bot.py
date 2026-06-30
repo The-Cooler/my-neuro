@@ -1,6 +1,6 @@
 from loguru import logger
 
-from myneuro.framework.context import ZerolanLiveRobotContext
+from myneuro.framework.context import MyNeuroContext
 from myneuro.manager.config_manager import get_config
 from myneuro.pipeline.asr.asr_async import ASRAsyncPipeline
 from myneuro.pipeline.asr.asr_sync import ASRSyncPipeline
@@ -20,7 +20,7 @@ from myneuro.pipeline.vla.showui.showui_async import ShowUIAsyncPipeline
 from myneuro.pipeline.vla.showui.showui_sync import ShowUISyncPipeline
 
 
-class BaseBot(ZerolanLiveRobotContext):
+class BaseBot(MyNeuroContext):
     def __init__(self):
         super().__init__()
 

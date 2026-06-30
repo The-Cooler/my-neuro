@@ -17,7 +17,7 @@ class LinuxScreen(BaseScreen):
     def __init__(self):
         os_name = platform.system()
         if os_name != "Linux":
-            raise NotImplementedError("Only support Linux platform.")
+            raise NotImplementedError("仅支持 Linux 平台。")
 
     def safe_capture(self, win_title: str = None, k: float = 1.0) -> Tuple[Optional[Image], Optional[Path]]:
         try:
@@ -51,6 +51,5 @@ class LinuxScreen(BaseScreen):
             return pil_image, img_save_path
 
     def _capture_window(self, win_title: str, k: float) -> Tuple[Image, Path]:
-        logger.warning(
-            f"Window title provided but Linux cannot reliably capture specific windows. Capturing full screen instead.")
+        logger.warning("提供了窗口标题，但 Linux 无法可靠地捕获特定窗口，改为截取全屏。")
         return self._capture_screen(k)

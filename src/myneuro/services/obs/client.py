@@ -36,7 +36,7 @@ class ObsStudioWsClient(ThreadRunnable):
         :param config: See ObsStudioClientConfig
         """
         super().__init__()
-        assert config.uri is not None, "Please provide OBS studio Websocket server uri"
+        assert config.uri is not None, "请提供 OBS Studio WebSocket 服务器 URI"
         self._uri: str = config.uri
         self._client: ClientConnection | None = None
         self._password: str = config.password

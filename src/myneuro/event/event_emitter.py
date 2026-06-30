@@ -57,13 +57,13 @@ class Timer:
             return self._end - self._start
         if self._start:
             return time.time() - self._end
-        raise Exception("Timer has not been started")
+        raise Exception("计时器尚未启动")
 
 
 class BaseTask:
     def __init__(self, target, name: str = None, timeout: int = None):
         self.id = str(uuid.uuid4())
-        assert target is not None, f"Target is null."
+        assert target is not None, "目标为空。"
         self.name = self.id if name is None else name
         self.target = target
         self._args = None

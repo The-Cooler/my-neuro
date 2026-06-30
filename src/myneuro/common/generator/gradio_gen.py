@@ -79,7 +79,7 @@ class DynamicConfigPage:
             gr.Markdown("# 配置页面")
             with gr.Row():
                 gr.Markdown(
-                    "> 此配置页面由当前版本 ZerolanLiveRobot 的配置模式自动生成。\n"
+                    "> 此配置页面由当前版本 MyNeuro 的配置模式自动生成。\n"
                     "> 你也可以手动修改 `resource/config.yaml` 中的配置文件。")
                 btn = gr.Button("保存配置")
 
@@ -165,7 +165,7 @@ class FieldSetter:
                         try:
                             res.append(int(col))
                         except ValueError:
-                            raise TypeError(f"Field {field_name} with type {field_type} has element type {type(col)}")
+                            raise TypeError(f"字段 {field_name}（类型 {field_type}）的元素类型为 {type(col)}")
         else:
             res = val
         return res

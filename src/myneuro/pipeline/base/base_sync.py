@@ -25,7 +25,7 @@ class AbstractPipeline(ABC):
         Any pipeline (LLMPipeline, etc.) is a subclass of it.
         :param config: An instance used to represent the pipeline configuration.
         """
-        assert config is not None, f"Pipeline configuration should not be None."
+        assert config is not None, "流水线配置不能为 None。"
         # If the pipeline has been disabled, it should not be instantiated
         if not config.enable:
             raise PipelineDisabledException("该流水线已禁用，如需启用，请将 `enable` 设为 True")
@@ -103,11 +103,11 @@ class CommonModelPipeline(PredictablePipeline):
 
     def parse_prediction(self, response: Response) -> AbstractModelPrediction:
         content = response.content
-        assert content is not None, "The HTTP response body contains None content."
+        assert content is not None, "HTTP 响应体内容为 None。"
         return AbstractModelPrediction.model_validate_json(content)
 
     def parse_stream_prediction(self, chunk: str) -> AbstractModelPrediction:
-        assert chunk is not None, "The HTTP response body contains None chunk."
+        assert chunk is not None, "HTTP 响应体数据块为 None。"
         return AbstractModelPrediction.model_validate_json(chunk)
 
 
@@ -137,7 +137,7 @@ class AbstractImagePipeline(CommonModelPipeline):
             response = requests.post(url=self.predict_url, files=files, data=data)
             del files, data
 
-        assert response is not None, "No response got, please check `parse_query`."
+        assert response is not None, "未获取到响应，请检查 `parse_query`。"
 
         response.raise_for_status()
         return response

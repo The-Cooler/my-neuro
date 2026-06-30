@@ -92,7 +92,7 @@ class ShowUserTextInputResponse(BaseModel):
 
 
 class ServerHello(BaseModel):
-    ws_port: int = Field(description="ZerolanPlayground WebSocket 服务器的端口号。")
+    ws_port: int = Field(description="Playground WebSocket 服务器的端口号。")
     res_port: int = Field(description="资源 HTTP 服务器的端口号。")
 
 

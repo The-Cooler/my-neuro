@@ -49,5 +49,5 @@ def try_get_pynput_key_enum_str():
         return '`' + '`, `'.join(list(Key.__members__.keys())[:40]) + '`'
     except ImportError:
         from loguru import logger
-        logger.warning(f'Pynput not installed, please try "pip install pynput" to solve this problem.')
+        logger.warning('未安装 pynput，请尝试 "pip install pynput" 安装。')
         return '`错误：请安装 `pynput` 后重试`'

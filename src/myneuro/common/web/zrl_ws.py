@@ -48,7 +48,7 @@ class ZerolanProtocolWsServer(ThreadRunnable):
     def _init(self):
         def on_json_msg(_, protocol: dict | list):
             protocol = self._validate_zerolan_protocol(protocol)
-            logger.debug(f"Validated Zerolan Protocol {protocol.data}")
+            logger.debug(f"已验证 ZerolanProtocol：{protocol.data}")
             self.on_protocol(protocol)
 
         self._jws.on_msg_handlers += [on_json_msg]
@@ -57,7 +57,7 @@ class ZerolanProtocolWsServer(ThreadRunnable):
         recv_obj = ZerolanProtocol.model_validate(data)
         if recv_obj.protocol == self._protocol and recv_obj.version == self._version:
             return recv_obj
-        raise ProtocolError("Invalid ZerolanProtocol")
+        raise ProtocolError("无效的 ZerolanProtocol")
 
     @abstractmethod
     def on_protocol(self, protocol: ZerolanProtocol):

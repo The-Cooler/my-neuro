@@ -15,7 +15,7 @@ from myneuro.services.game.minecraft.instrcution.tool import KonekoInstructionTo
 class KonekoMinecraftAIAgent(ZerolanProtocolWsServer):
 
     def on_disconnect(self, ws_id: str):
-        logger.warning("Koneko 已断开与 ZerolanLiveRobot 的连接。")
+        logger.warning("Koneko 已断开与 MyNeuroBot 的连接。")
 
     def __init__(self, config: GameBridgeConfig, tool_agent: ToolAgent):
         super().__init__(config.host, config.port)

@@ -54,7 +54,7 @@ class YouTubeService(AsyncRunnable):
     def __init__(self, config: YoutubeServiceConfig):
         # TODO: Need test!
         super().__init__()
-        assert not is_blank(config.token), f"No token provided."
+        assert not is_blank(config.token), "未提供 token。"
         self._token = config.token
         self._danmakus = set()
         self._superchats = set()

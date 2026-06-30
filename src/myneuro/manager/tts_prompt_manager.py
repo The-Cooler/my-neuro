@@ -41,16 +41,16 @@ def parse_tts_prompt_filename(s: str) -> Tuple[str, str, str]:
     try:
         lang = Language.value_of(matches[0])
     except ValueError:
-        raise ValueError(f'Invalid language tag in string "{s}"')
+        raise ValueError(f'字符串中包含无效的语言标签："{s}"')
     except IndexError:
-        raise ValueError(f"The language tag could not be found in the string: {s}")
+        raise ValueError(f"在字符串中找不到语言标签：{s}")
 
     try:
         sentiment = matches[1]
     except ValueError:
-        raise ValueError(f'Invalid sentiment tag in string "{s}"')
+        raise ValueError(f'字符串中包含无效的情感标签："{s}"')
     except IndexError:
-        raise ValueError(f"The language tag could not be found in the string: {s}")
+        raise ValueError(f"在字符串中找不到语言标签：{s}")
 
     raw_filename = s.replace(f"[{lang}]", "").replace(f"[{sentiment}]", "")
     filetype = raw_filename.split(".")[-1]
@@ -98,7 +98,7 @@ class TTSPromptManager:
                 if prompt.lang != self._lang:
                     continue
                 if not self._is_remote:
-                    assert os.path.exists(audio_path), f"File not found: {audio_path}"
+                    assert os.path.exists(audio_path), f"文件未找到：{audio_path}"
                     prompt.audio_path = os.path.abspath(audio_path)
 
                 if prompt.sentiment == "Default":

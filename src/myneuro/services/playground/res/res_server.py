@@ -46,7 +46,7 @@ _files: Dict[str, str] = {}
 def register_file(path: str | Path) -> str:
     global _files
     path = Path(path).absolute()
-    assert path.exists(), f"No such file: {path}"
+    assert path.exists(), f"文件不存在：{path}"
 
     file_id = _files.get(str(path), None)
     if file_id is None:
@@ -138,7 +138,7 @@ class ResourceServer(ThreadRunnable):
 
                 # Decode from JSON binary data to get metadata about audio file
                 audio_metadata = request.files.get("metadata", None)
-                assert audio_metadata is not None, "Invalid audio metadata"
+                assert audio_metadata is not None, "无效的音频元数据"
                 audio_metadata = audio_metadata.stream.read()
                 audio_metadata = audio_metadata.decode("utf-8")
                 audio_metadata = _AudioMetadata.model_validate_json(audio_metadata)

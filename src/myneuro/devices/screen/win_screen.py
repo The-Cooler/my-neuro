@@ -17,7 +17,7 @@ class WindowsScreen(BaseScreen):
     def __init__(self):
         os_name = platform.system()
         if os_name != "Windows":
-            raise NotImplementedError("Only support Windows platform.")
+            raise NotImplementedError("仅支持 Windows 平台。")
         assert hasattr(pyautogui, "screenshot")
         # Note: If you have a problem that the screenshot cannot be found, try updating the `pyautogui` library
 
@@ -29,8 +29,7 @@ class WindowsScreen(BaseScreen):
                 return self.capture_with_title(win_title, k)
         except ValueError as e:
             if str(e) == "Coordinate 'right' is less than 'left'":
-                logger.warning(
-                    "Window capture failed: Taking a screenshot in a split-screen situation may cause problems, please try placing the target window on the home screen.")
+                logger.warning("窗口捕获失败：分屏情况下截图可能出现问题，请将目标窗口放在主屏幕上。")
         except AssertionError as e:
             logger.warning(e)
         except gw.PyGetWindowException as e:
@@ -47,7 +46,7 @@ class WindowsScreen(BaseScreen):
     def capture_with_title(self, win_title: str, k: float | None = None) -> Tuple[Image, Path]:
         # Get the window
         win_list = gw.getWindowsWithTitle(win_title)
-        assert len(win_list) != 0, f'Window capture failed: Can not find {win_title}'
+        assert len(win_list) != 0, f'窗口捕获失败：找不到窗口 {win_title}'
         w = win_list[0]
         # Activate the window
         w.activate()

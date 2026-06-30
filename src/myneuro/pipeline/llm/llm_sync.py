@@ -76,7 +76,7 @@ class LLMSyncPipeline(CommonModelPipeline):
 
                 return _openai_predict(query, wrapper_doubao)
             else:
-                raise NotImplementedError(f"Unsupported model {self.model_id}")
+                raise NotImplementedError(f"不支持的模型：{self.model_id}")
         else:
             return super().predict(query)
 

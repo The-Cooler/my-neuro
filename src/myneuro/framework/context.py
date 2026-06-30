@@ -31,12 +31,10 @@ from myneuro.services.playground.res.res_server import ResourceServer
 _config = get_config()
 
 
-class ZerolanLiveRobotContext:
+class MyNeuroContext:
     """
-    ZerolanLiveRobotContext 应只包括初始化上下文资源的工作，
+    MyNeuroContext 应只包括初始化上下文资源的工作，
     事件监听器注册和各类事件的发送逻辑不应该体现在这里。
-    ZerolanLiveRobotContext here should only include initializing the context resource,
-    The logic for registering listeners and sending events shouldn't be reflected here.
     """
 
     def __init__(self):

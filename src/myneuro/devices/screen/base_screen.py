@@ -25,10 +25,10 @@ class Screen:
                 from myneuro.devices.screen.linux_screen import LinuxScreen
                 self._screen = LinuxScreen()
         else:
-            raise Exception("Screenshot on a headless system is not supported.")
+            raise Exception("无头系统不支持截图。")
 
     def safe_capture(self, win_title: str = None, k: float = 1.0) -> Tuple[Optional[Image], Optional[Path]]:
         if not self._headless:
             return self._screen.safe_capture(win_title, k)
         else:
-            raise Exception("Screenshot on a headless system is not supported.")
+            raise Exception("无头系统不支持截图。")

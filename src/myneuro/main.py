@@ -1,17 +1,17 @@
 import asyncio
 
-from myneuro.bot import ZerolanLiveRobot
+from myneuro.bot import MyNeuroBot
 from loguru import logger
 
 
 async def main():
     try:
-        bot = ZerolanLiveRobot()
+        bot = MyNeuroBot()
         await bot.start()
         await bot.stop()
     except Exception as e:
         logger.exception(e)
-        logger.error("❌️ Zerolan Live Robot 异常退出！")
+        logger.error("❌️ MyNeuro 异常退出！")
 
 
 if __name__ == '__main__':

@@ -22,7 +22,7 @@ class BilibiliService(AsyncRunnable):
     @log_init("BilibiliService")
     def __init__(self, config: BilibiliServiceConfig):
         super().__init__()
-        assert config.room_id and config.room_id > 0, "Room id must be greater than 0"
+        assert config.room_id and config.room_id > 0, "房间 ID 必须大于 0"
         self._room_id: int = config.room_id
         self._retry_count = 0
         self._max_retry = 5
