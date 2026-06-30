@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Project specific
+ZerolanLiveRobot/.tmp/
+ZerolanLiveRobot/.temp/
+ZerolanLiveRobot/assets/
+ZerolanLiveRobot/resources/config.yaml
+ZerolanLiveRobot/resources/
+ZerolanLiveRobot/data/
+ZerolanLiveRobot/config.yaml
+ZerolanLiveRobot/services/playground/proto/*_pb2*.py
+
+# Lock files (managed by uv at root level)
+zerolan-data/*.lock
+
+# OS
+.DS_Store
+Thumbs.db
