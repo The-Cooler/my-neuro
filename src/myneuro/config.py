@@ -30,11 +30,10 @@ class SystemConfig(BaseModel):
 class MyNeuroConfig(BaseModel):
     pipeline: PipelineConfig = Field(default=PipelineConfig(),
                                      description="流水线配置。\n"
-                                                 "流水线是连接 `ZerolanCore` 的关键，\n"
-                                                 "通常通过 HTTP 或 HTTPS 请求访问模型并获取模型响应。\n"
+                                                 "流水线通过 HTTP 或 HTTPS 请求访问模型并获取模型响应。\n"
                                                  "> [!NOTE] \n"
                                                  "> 1. 至少需要启用 LLMPipeline。\n"
-                                                 "> 2. ZerolanCore 是分布式的，可将不同模型部署到不同服务器，只需设置不同的 URL 连接模型。\n"
+                                                 "> 2. 模型服务是分布式的，可将不同模型部署到不同服务器，只需设置不同的 URL 连接模型。\n"
                                                  "> 3. 如果服务器只能开放一个端口，可尝试使用 [Nginx](https://nginx.org/en/) 转发网络请求。")
     service: ServiceConfig = Field(default=ServiceConfig(),
                                    description="服务配置。\n"

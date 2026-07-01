@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "myneuro"
 version = "2.3.0"
-description = "AI VTuber / Live Streaming Robot based on event-driven architecture"
+description = "基于事件驱动架构的 AI VTuber / 直播机器人"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

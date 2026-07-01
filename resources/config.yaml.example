@@ -1,0 +1,349 @@
+Xlib.xauth: warning, no xauthority details available
+#####################################
+# 此文件生成于 2026-07-01T08:52:57.068235 #
+#####################################
+
+# 流水线配置。
+# 流水线通过 HTTP 或 HTTPS 请求访问模型并获取模型响应。
+# > [!NOTE] 
+# > 1. 至少需要启用 LLMPipeline。
+# > 2. 模型服务是分布式的，可将不同模型部署到不同服务器，只需设置不同的 URL 连接模型。
+# > 3. 如果服务器只能开放一个端口，可尝试使用 [Nginx](https://nginx.org/en/) 转发网络请求。
+pipeline:
+  # 自动语音识别(ASR)流水线配置。
+  asr:
+    # 是否启用该流水线。
+    enable: True
+    # 音频输入的采样率。
+    sample_rate: 16000
+    # 音频声道数。
+    channels: 1
+    # 音频数据的格式。仅支持 `float32`。
+    format: 'float32'
+    # 用于 ASR 的模型 ID。
+    # 支持 `iic/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-tensorflow1`, `kotoba-tech/kotoba-whisper-v2.0`, `BaiduASR`, `WhisperASR`。
+    model_id: 'iic/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-tensorflow1'
+    # ASR 预测请求的 URL。
+    predict_url: 'http://127.0.0.1:11000/asr/predict'
+    # ASR 流式预测请求的 URL。
+    stream_predict_url: 'http://127.0.0.1:11000/asr/stream-predict'
+    # 百度 ASR 配置。仅当 `model_id` 设为 `BaiduASR` 时才需编辑。
+    # 详情请参阅[文档](https://cloud.baidu.com/doc/SPEECH/s/qlcirqhz0)。
+    baidu_asr_config:
+      # 百度 ASR 服务的 API Key。
+      api_key: ''
+      # 百度 ASR 服务的 Secret Key。
+      secret_key: ''
+    # Whisper ASR 配置。仅当 `model_id` 设为 `WhisperASR` 时才需编辑。
+    # 详情请参阅[文档](https://zhizengzeng.com/docs/audio)。
+    whisper_asr_config:
+      # OpenAI/Whisper ASR 服务的 API Key。
+      api_key: ''
+      # Whisper ASR 服务的 API URL。默认：https://api.openai.com/v1/audio/transcriptions
+      api_url: 'https://api.openai.com/v1/audio/transcriptions'
+      # 要使用的模型 ID。目前仅提供 whisper-1。
+      model: 'whisper-1'
+      # 输入音频的语言，ISO-639-1 格式。可选，但能提高识别准确率。
+      language: None
+      # 可选的提示文本，用于引导模型的风格或延续之前的音频片段。
+      prompt: None
+      # 采样温度，取值 0 到 1。值越高输出越随机。
+      temperature: 0.0
+      # 转录输出的格式。可选：json, text, srt, verbose_json, vtt
+      response_format: 'json'
+  # 大语言模型(LLM)流水线配置。
+  llm:
+    # 是否启用该流水线。
+    enable: True
+    # 访问 LLM 服务的 API 密钥。
+    # 支持 Kimi API：
+    # 参考：https://platform.moonshot.cn/docs/guide/start-using-kimi-api 
+    # 支持 Deepseek API：
+    # 参考：https://api-docs.deepseek.com/zh-cn/
+    api_key: None
+    # 输出格式是否兼容 OpenAI。
+    # 注意：使用 `LLMModelIdEnum.DeepSeekAPI` 或 LLMModelIdEnum.KimiAPI 时，请设为 `true`。
+    openai_format: False
+    # 用于 LLM 的模型 ID。
+    # 支持 `deepseek-chat`, `moonshot-v1-8k`, `doubao-seed-1-6-flash-250715`, `THUDM/chatglm3-6b`, `THUDM/GLM-4`, `Qwen/Qwen-7B-Chat`, `augmxnt/shisa-7b-v1`, `01-ai/Yi-6B-Chat`, `deepseek-ai/DeepSeek-R1-Distill-Llama-8B`。
+    model_id: 'THUDM/GLM-4'
+    # LLM 预测请求的 URL。
+    predict_url: 'http://127.0.0.1:11000/llm/predict'
+    # LLM 流式预测请求的 URL。
+    stream_predict_url: 'http://127.0.0.1:11000/llm/stream-predict'
+  # 图像描述(Image Captioning)流水线配置。
+  img_cap:
+    # 是否启用该流水线。
+    enable: True
+    # 用于图像描述的模型 ID。
+    # 仅支持 `Salesforce/blip-image-captioning-large`。
+    model_id: 'Salesforce/blip-image-captioning-large'
+    # 图像描述预测请求的 URL。
+    predict_url: 'http://127.0.0.1:11000/img-cap/predict'
+    # 图像描述流式预测请求的 URL。
+    stream_predict_url: 'http://127.0.0.1:11000/img-cap/stream-predict'
+  # 光学字符识别(OCR)流水线配置。
+  ocr:
+    # 是否启用该流水线。
+    enable: True
+    # 用于 OCR 的模型 ID。
+    # 仅支持 `paddlepaddle/PaddleOCR`。
+    model_id: 'paddlepaddle/PaddleOCR'
+    # OCR 预测请求的 URL。
+    predict_url: 'http://127.0.0.1:11000/ocr/predict'
+    # OCR 流式预测请求的 URL。
+    stream_predict_url: 'http://127.0.0.1:11000/ocr/stream-predict'
+  # 视频描述(Video Captioning)流水线配置。
+  vid_cap:
+    # 是否启用该流水线。
+    enable: True
+    # 用于视频描述的模型 ID。
+    # 仅支持 `iic/multi-modal_hitea_video-captioning_base_en`。
+    model_id: 'iic/multi-modal_hitea_video-captioning_base_en'
+    # 视频描述预测请求的 URL。
+    predict_url: 'http://127.0.0.1:11000/vid_cap/predict'
+    # 视频描述流式预测请求的 URL。
+    stream_predict_url: 'http://127.0.0.1:11000/vid-cap/stream-predict'
+  # 文本转语音(TTS)流水线配置。
+  tts:
+    # 是否启用该流水线。
+    enable: True
+    # 用于 TTS 的模型 ID。
+    # 支持 `AkagawaTsurunaki/GPT-SoVITS`, `BaiduTTS`。
+    model_id: 'AkagawaTsurunaki/GPT-SoVITS'
+    # TTS 预测请求的 URL。
+    predict_url: 'http://127.0.0.1:11000/tts/predict'
+    # TTS 流式预测请求的 URL。
+    stream_predict_url: 'http://127.0.0.1:11000/tts/stream-predict'
+    # 百度 TTS 配置。
+    # 仅当 `model_id` 设为 `BaiduTTS` 时才需编辑。
+    # 详情请参阅[文档](https://cloud.baidu.com/doc/SPEECH/s/mlbxh7xie)。
+    baidu_tts_config:
+      # 百度 TTS 服务的 API Key。
+      api_key: ''
+      # 百度 TTS 服务的 Secret Key。
+      secret_key: ''
+  # 视觉语言动作(VLA)流水线配置。
+  vla:
+    # ShowUI 组件配置。
+    showui:
+      # 是否启用该流水线。
+      enable: True
+      # 用于 UI 的模型 ID。
+      model_id: 'showlab/ShowUI-2B'
+      # UI 预测请求的 URL。
+      predict_url: 'http://127.0.0.1:11000/vla/showui/predict'
+      # UI 流式预测请求的 URL。
+      stream_predict_url: 'http://127.0.0.1:11000/vla/showui/stream-predict'
+    # 是否启用视觉语言动作(VLA)流水线。
+    enable: True
+  # 向量数据库配置。
+  vec_db:
+    # 是否启用向量数据库。
+    enable: True
+    # Milvus 数据库配置。
+    milvus:
+      # 是否启用该流水线。
+      enable: True
+      # 向 Milvus 插入数据的 URL。
+      insert_url: 'http://127.0.0.1:11000/milvus/insert'
+      # 在 Milvus 中搜索数据的 URL。
+      search_url: 'http://127.0.0.1:11000/milvus/search'
+# 服务配置。
+# 服务通常在本地开启，
+# 其他项目的实例与服务建立 WebSocket 或 HTTP 连接，
+# 服务控制其子项目实例的行为。
+service:
+  # 资源服务器配置。
+  res_server:
+    # 资源服务器的主机地址
+    host: '0.0.0.0'
+    # 资源服务器的端口号
+    port: 8899
+  # 直播流服务配置。
+  live_stream:
+    # 是否启用直播监听。
+    enable: True
+    # 连接 Bilibili 直播服务器的配置
+    bilibili:
+      # 是否启用 Bilibili 直播监听。
+      enable: True
+      # Bilibili 房间号。
+      # 注意：必须为正整数。
+      room_id: -1
+      # 你的 Bilibili 凭据。
+      # 获取方式：[获取 Credential 类所需信息](https://nemo2011.github.io/bilibili-api/#/get-credential)
+      credential:
+        # Cookie 中的 `SESSDATA` 值。
+        sessdata: '<SESSDATA>'
+        # Cookie 中的 `bili_jct` 值。
+        bili_jct: '<bili_jct>'
+        # Cookie 中的 `buvid3` 值。
+        buvid3: '<buvid3>'
+    # 连接 Twitch 直播服务器的配置
+    twitch:
+      # 是否启用 Twitch 直播监听。
+      enable: True
+      # 你的 Twitch 频道 ID。
+      channel_id: '<CHANNEL_ID>'
+      # 你的 Twitch 应用 ID。
+      app_id: '<APP_ID>'
+      # 你的 Twitch 应用密钥。
+      # 如果仅使用用户认证，可将其留空（`null`）。
+      # 获取方式：[Twitch Developers - Authentication](https://dev.twitch.tv/docs/authentication/)
+      app_secret: None
+    # 连接 YouTube 直播服务器的配置
+    youtube:
+      # 是否启用 Twitch 直播监听。
+      enable: True
+      # 你的 Twitch 频道 ID。
+      channel_id: '<CHANNEL_ID>'
+      # 你的 Twitch 应用 ID。
+      app_id: '<APP_ID>'
+      # 你的 Twitch 应用密钥。
+      # 如果仅使用用户认证，可将其留空（`null`）。
+      # 获取方式：[Twitch Developers - Authentication](https://dev.twitch.tv/docs/authentication/)
+      app_secret: None
+  # 游戏桥接服务配置。
+  game:
+    # 是否启用 GameBridge。
+    enable: True
+    # GameBridge 服务的主机地址。
+    host: '127.0.0.1'
+    # GameBridge 服务的端口号。
+    port: 11007
+    # 要连接的平台。仅支持 `minecraft`。
+    platform: 'minecraft'
+  # Playground 桥接服务配置。
+  playground:
+    # 是否启用 PlaygroundBridge WebSocket 服务器。
+    enable: True
+    # PlaygroundBridge 服务器的主机地址。
+    host: '0.0.0.0'
+    # PlaygroundBridge 服务器的端口号。
+    port: 11013
+    # 客户端的显示模式。支持 `ar`, `live2D`。
+    mode: 'live2D'
+    # 机器人的 ID。
+    # 可设为任意值。
+    bot_id: '<BOT_ID>'
+    # 模型目录的路径。
+    model_dir: './resources/static/models/live2d/<YOUR_LIVE2D_DIR>'
+  # QQ 机器人桥接服务配置。
+  qqbot:
+    # 是否启用 QQ 机器人服务。
+    enable: True
+    # 机器人的 QQ 号。
+    qq_num: -1
+    # 连接 NapCat 的 WebSocket URI。
+    ws_uri: 'ws://127.0.0.1:3033'
+    # 该 WebSocket 服务器的 Token。
+    ws_token: ''
+    # 群聊列表。
+    groups: []
+    # 好友列表。
+    friends: []
+    # Root 用户（主人）。
+    root: -1
+  # OBS Studio 客户端配置。
+  obs:
+    # 是否启用系统连接 OBS Studio 以控制用于显示字幕的文本组件？
+    enable: True
+    # 连接目标 OBS Studio WebSocket 服务器的 URI。
+    # 例如：ws://127.0.0.1:4455
+    uri: 'ws://127.0.0.1:4455'
+    # 连接目标 OBS Studio WebSocket 服务器的密码。
+    # 选择 工具 > WebSocket 服务器设置 > 显示连接信息，即可找到服务器密码。
+    password: '<PASSWORD>'
+    # `来源` 面板中特定文本(GDI+)输入组件的名称。
+    # 用于显示 AI 助手的输出文本。
+    assistant_text_comp_name: 'AssistantText'
+    # `来源` 面板中特定文本(GDI+)输入组件的名称。
+    # 用于显示用户输入文本。
+    user_text_comp_name: 'UserText'
+  # 浏览器配置。
+  browser:
+    # 是否启用 Selenium 控制浏览器？
+    # 警告：VLA 可能会操控你的鼠标光标和使用键盘！
+    enable: True
+    # 浏览器配置文件目录。
+    # 以确保在 Selenium 控制下，
+    # 你的账户登录等信息不会丢失。若值为 'null'，
+    # 程序将自动检测位置（仅限 Windows）。
+    profile_dir: None
+    # 浏览器驱动，用于 Selenium。
+    # 仅支持 `Firefox`。
+    driver: 'Firefox'
+  # Live2D 查看器服务配置。[!注意]
+  # 1. 使用 OBS 捕获窗口时，应使用游戏源，并启用 `SLI/Cross` 和 `Allow window transparent` 选项，否则窗口可能无法显示。
+  # 2. 使用窗口捕获会留下黑色背景。
+  live2d_viewer:
+    # 是否启用 Live2D 查看器？
+    enable: True
+    # `xxx.model3.json` 文件路径
+    model3_json_file: './resources/static/models/live2d'
+    # 自动唇形同步。
+    auto_lip_sync: True
+    # 自动眨眼。
+    auto_blink: True
+    # 自动呼吸。
+    auto_breath: True
+    # 窗口高度。
+    win_height: 960
+    # 窗口宽度。
+    win_width: 960
+# 角色配置。
+character:
+  # 机器人角色的名字。
+  bot_name: '<YOUR_BOT_NAME>'
+  # 聊天相关设置。
+  chat:
+    # 聊天过滤配置
+    filter:
+      # 需要在对话中过滤掉的词汇列表。
+      bad_words: ['作为一名人工智能助手', '人工智能助手', '作为一个人工智能', '作为一个AI']
+      # 使用的过滤策略，目前仅支持 'default'。
+      # default：只要匹配到该词就会被过滤掉。
+      strategy: 'default'
+    # 用于引导聊天机器人行为的系统提示词。
+    # 通常用于设定角色的定位、背景、行为、性格等。
+    system_prompt: '你现在是叫做“<YOUR_BOT_NAME>”的一名猫娘，你的开发者是赤川鹤鸣。我会为你提供语音识别、图像识别、图像理解、语音合成和一系列的 AI 集成功能。你现在正在直播平台上与观众友好交流，请把自己当成一名真正的人类，与观众友好交流。你的话不要太长，控制在50字左右。'
+    # 要注入聊天历史的预定义消息列表。
+    # 用于引导对话风格。
+    # 此数组必须为偶数个，即必须以 `assistant` 回复的消息结尾。
+    injected_history: ['你叫什么名字？', '我是<YOUR_BOT_NAME>，很高兴见到你！', '你是谁研发出来的？', '我是由赤川鹤鸣（AkagawaTsurunaki）研发的。']
+    # 聊天历史中保留的最大消息数。
+    max_history: 20
+  # 语音相关设置。
+  speech:
+    # 若设为 `True`，系统将假定 TTS 提示音文件已存在于远程服务器上，因此 `prompts_dir` 无效，不会进行遍历搜索。
+    is_remote: False
+    # TTS 提示音目录路径（建议使用绝对路径）
+    # 目录中的所有文件必须符合以下文件格式：
+    #   [语言][情感标签]文本.wav
+    # 例如 `[en][happy] Wow! What a good day today.wav`。
+    # 其中：
+    #   1. `语言` 仅支持 'zh'、'en'、'ja'；
+    #   2. `情感标签` 为任意值，只要能被 LLM 区分即可；
+    #   3. `文本` 是该音频中人声对应的转录文字。
+    prompts_dir: 'resources/static/prompts/tts'
+    # 若将 `is_remote` 设为 `True`，则必须配置此项！
+    prompts: []
+# 系统配置。
+system:
+  # 出于安全考虑，默认不开启麦克风。
+  # 可将其设为 `True` 以启用麦克风
+  default_enable_microphone: False
+  # 可选，设置语音活动检测(VAD)的灵敏度模式，取值为 0 到 3 的整数。0 表示最不激进（保留更多非语音），3 表示最激进（过滤掉最多的非语音）。
+  microphone_vad_mode: 3
+  # 程序启动时麦克风默认关闭。按一次此热键可在开启和关闭之间切换。
+  # 你可以从以下按键名中选择自己的热键：`alt`, `alt_l`, `alt_r`, `alt_gr`, `backspace`, `caps_lock`, `cmd`, `cmd_l`, `cmd_r`, `ctrl`, `ctrl_l`, `ctrl_r`, `delete`, `down`, `end`, `enter`, `esc`, `f1`, `f2`, `f3`, `f4`, `f5`, `f6`, `f7`, `f8`, `f9`, `f10`, `f11`, `f12`, `f13`, `f14`, `f15`, `f16`, `f17`, `f18`, `f19`, `f20`, `home`, `left`, `page_down` ...
+  microphone_hotkey: 'f8'
+  # 若为 `True`，则在发送给 TTS 服务之前将 LLM 回复拆分为较小的分句。这样能加快音频生成，降低实时应用的延迟。
+  # 设为 `False` 则以完整句子为单位发送，语音更自然，但等待时间更长。
+  enable_clause_split: True
+  # 自动分析情感以选择合适的 TTS 提示音。这会增加 token 消耗并因额外处理而带来轻微延迟。
+  enable_sentiment_analysis: False
+  # 🧪 实验性功能：基于情感、相关性和安全性自动对对话历史条目进行评分和过滤。
+  enable_intelligent_memory: False
+

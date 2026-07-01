@@ -20,7 +20,7 @@ class BaiduTTSConfig(BaseModel):
     secret_key: str = Field(default="", description="百度 TTS 服务的 Secret Key。")
 
 
-# Config for ZerolanCore
+# TTS 流水线配置
 class TTSPipelineConfig(AbstractPipelineConfig):
     model_id: TTSModelIdEnum = Field(default=TTSModelIdEnum.GPT_SoVITS,
                                      description=f"用于 TTS 的模型 ID。\n"

@@ -19,7 +19,6 @@ venv/
 .temp/
 assets/
 resources/config.yaml
-data/
 config.yaml
 services/playground/proto/*_pb2*.py
 
