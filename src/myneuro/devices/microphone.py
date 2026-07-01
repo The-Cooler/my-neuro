@@ -180,8 +180,8 @@ import numpy as np
 threshold: float = 2200.0
 audio_array = np.frombuffer(speech, dtype=np.int16)
 rms = np.sqrt(np.mean(audio_array.astype(np.float32)**2))
-logger.info(f'Microphone Voice: {rms}.')
+logger.info(f'麦克风音量：{rms}')
 if rms < threshold:
-    logger.debug(f'Microphone Voice too low to be accepted, already been filtered.')
+    logger.debug('麦克风音量过低，已被过滤。')
     return
 """

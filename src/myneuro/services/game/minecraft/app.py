@@ -52,7 +52,7 @@ class KonekoMinecraftAIAgent(ZerolanProtocolWsServer):
         self._instruction_tools = dict()
         for tool in result:
             self._instruction_tools[tool.name] = tool
-        logger.info(f"{len(self._instruction_tools)} instruction tools are bound.")
+        logger.info(f"已绑定 {len(self._instruction_tools)} 个指令工具。")
 
     def _fetch_instructions(self):
         self.send(action=EventKeyRegistry.Koneko.Server.FETCH_INSTRUCTIONS, data=None)
@@ -68,7 +68,7 @@ class KonekoMinecraftAIAgent(ZerolanProtocolWsServer):
         assert hasattr(ai_msg, "tool_calls")
         for tool_call in ai_msg.tool_calls:
             selected_tool = self._instruction_tools[tool_call["name"]]
-            logger.info(f"Ready tool call: {tool_call}")
+            logger.info(f"准备调用工具：{tool_call}")
             tool_msg = selected_tool.invoke(tool_call)
             messages.append(tool_msg)
         logger.debug(messages)

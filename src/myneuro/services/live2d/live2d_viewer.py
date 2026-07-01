@@ -75,9 +75,9 @@ class Live2DViewer(ThreadRunnable):
     @typechecked
     def set_auto_blink(self, enable: bool):
         self._canvas.model.SetAutoBlinkEnable(enable)
-        logger.info(f"Set auto blink to: {enable}")
+        logger.info(f"自动眨眼已设为：{enable}")
 
     @typechecked
     def set_auto_breath(self, enable: bool):
         self._canvas.model.SetAutoBreathEnable(enable)
-        logger.info(f"Set auto breath to: {enable}")
+        logger.info(f"自动呼吸已设为：{enable}")

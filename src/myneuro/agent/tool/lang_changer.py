@@ -11,7 +11,7 @@ from myneuro.event.event_emitter import emitter
 
 
 class LangChangeInput(BaseModel):
-    target_lang: str = Field(description=f"Target language: {enum_members_to_list(Language)}, Only return ")
+    target_lang: str = Field(description=f"目标语言：{enum_members_to_list(Language)}，仅返回 ")
 
 
 class LangChanger(BaseTool):

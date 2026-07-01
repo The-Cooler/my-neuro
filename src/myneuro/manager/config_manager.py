@@ -29,37 +29,10 @@ def generate_config_file(config_path: Path):
 
 
 @typechecked
-def _check_license(path: Path) -> bool:
-    with open(path, "r", encoding="utf-8") as f:
-        if "Copyright (c) 2024 AkagawaTsurunaki" in f.read():
-            logger.info("☺️ 许可证验证通过！感谢你的支持！")
-            return True
-        else:
-            logger.error("😭 许可证验证失败！你可能使用了盗版软件。")
-            return False
-
-
-@typechecked
-def _find_license_recursively(path: Path, depth=0, max_depth=20) -> Path:
-    if depth > max_depth:
-        raise RecursionError()
-    for file in path.rglob("LICENSE"):
-        logger.info(f"找到候选路径：{file}")
-        return Path(file)
-    depth += 1
-    return _find_license_recursively(path.parent, depth)
-
-
-@typechecked
 def get_project_dir() -> Path:
     global _project_dir
     if _project_dir is None:
-        cwd = Path(os.getcwd())
-        license_path = _find_license_recursively(cwd)
-        if _check_license(license_path):
-            _project_dir = Path(license_path.parent)
-        else:
-            exit()
+        _project_dir = Path(os.getcwd())
     return _project_dir
 
 
@@ -78,7 +51,7 @@ def get_config(path: Path | None = None) -> MyNeuroConfig:
     if path is None:
         path = get_default_config_path()
     if path.exists():
-        with open(path, mode="r", encoding="utf-8") as f:
+        with open(path, mode="r+", encoding="utf-8") as f:
             cfg_dict = yaml.safe_load(f)
             _config = MyNeuroConfig.model_validate(cfg_dict)
             return _config
@@ -102,6 +75,3 @@ def save_config(config: MyNeuroConfig, path: Path | None = None):
     with open(path, "w+", encoding="utf-8") as f:
         f.write(yaml_str)
         logger.info(f"配置文件已保存：{path}")
-
-
-get_project_dir()

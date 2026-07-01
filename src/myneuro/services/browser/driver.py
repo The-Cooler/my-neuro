@@ -23,15 +23,15 @@ class DriverInitializer:
             # Auto search if not set in the config
             logger.info("正在搜索 Firefox 配置文件...")
             username = getpass.getuser()
-            logger.debug(f"Current user: {username}")
+            logger.debug(f"当前用户：{username}")
             if os.name == 'nt':
                 default_profile_dir = f"C:/Users/{username}/AppData/Roaming/Mozilla/Firefox/Profiles"
                 self._profile_dir = fs.find_dir(default_profile_dir, ".default-release")
 
             if self._profile_dir is None:
-                raise Exception("Can not find FireFox Profiles. Please set it in your config manually.")
+                raise Exception("未找到 Firefox 配置文件，请在配置中手动设置。")
             else:
-                logger.info(f"Probable FireFox Profiles directory: {self._profile_dir}")
+                logger.info(f"可能的 Firefox 配置文件目录：{self._profile_dir}")
 
     def load_firefox_driver(self):
         profile = webdriver.FirefoxProfile(self._profile_dir)

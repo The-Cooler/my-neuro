@@ -9,9 +9,9 @@ from myneuro.pipeline.base.base_sync import AbstractPipeline, AbstractPipelineCo
 
 class MilvusDatabaseConfig(AbstractPipelineConfig):
     insert_url: str = Field(default="http://127.0.0.1:11000/milvus/insert",
-                            description="The URL for inserting data into Milvus.")
+                            description="向 Milvus 插入数据的 URL。")
     search_url: str = Field(default="http://127.0.0.1:11000/milvus/search",
-                            description="The URL for searching data in Milvus.")
+                            description="在 Milvus 中搜索数据的 URL。")
 
 
 def _post(url: str, obj: any, return_type: any):

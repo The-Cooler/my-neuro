@@ -24,11 +24,11 @@ class KonekoInstructionTool(BaseTool):
         self.args_schema = args_schema
 
     def _run(self, **kwargs) -> str:
-        raise NotImplementedError("Call _arun instead")
+        raise NotImplementedError("请调用 _arun")
 
     async def _arun(self, **kwargs) -> str:
         tool_call = ToolCall(id=f"{uuid.uuid4()}", name=self.name, args=kwargs)
         protocol_obj = KonekoProtocol(event=EventKeyRegistry.Koneko.Server.CALL_INSTRUCTION, data=tool_call)
         await emitter.emit(protocol_obj=protocol_obj)
-        logger.info(f"Koneko instruction tool {self.name} was called, emitted")
-        return f"Instruction {self.name} executed"
+        logger.info(f"Koneko 指令工具 {self.name} 已被调用")
+        return f"指令 {self.name} 已执行"

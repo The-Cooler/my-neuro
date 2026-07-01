@@ -10,7 +10,7 @@ from myneuro.services.playground.bridge import PlaygroundBridge
 
 
 class GameObjectCreatorInput(BaseModel):
-    dto: CreateGameObjectResponse = Field(description="DTO of the game object will be created")
+    dto: CreateGameObjectResponse = Field(description="待创建的游戏对象数据")
 
 
 class GameObjectCreator(BaseTool):

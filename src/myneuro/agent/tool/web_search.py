@@ -49,7 +49,7 @@ class BaiduBaikeTool(BaseTool):
                 raise ToolException(f"百度百科返回错误页面：未找到 {keyword}")
             return content
         else:
-            raise ToolException("Keyword should not be empty")
+            raise ToolException("关键词不能为空")
 
 
 class MoeGirlTool(BaseTool):
@@ -72,7 +72,7 @@ class MoeGirlTool(BaseTool):
             self._driver.get(f"{self._url}/{keyword}")
             for i in range(3):
                 self._driver.execute_script("window.scrollBy(0,3000)")
-                logger.debug(f"Scroll by 3000 * {i}")
+                logger.debug(f"滚动 3000 * {i} 像素")
             self._driver.implicitly_wait(1)
         except Exception as _:
             pass

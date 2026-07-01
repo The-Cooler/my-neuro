@@ -12,7 +12,7 @@ def ts_type_to_py_type(t: str) -> type:
     elif t == 'boolean':
         return bool
     else:
-        raise ValueError(f"Not a valid type: {t}")
+        raise ValueError(f"无效的类型：{t}")
 
 @dataclass
 class FieldMetadata:

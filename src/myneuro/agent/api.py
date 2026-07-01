@@ -64,7 +64,7 @@ def find_focus(region_results: List[RegionResult]) -> RegionResult:
     else:
         idx = int(numbers[0])
 
-    logger.info(f"Location attention: [{idx}]{region_results[idx].content}")
+    logger.info(f"位置关注：[{idx}]{region_results[idx].content}")
 
     return region_results[idx]
 

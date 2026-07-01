@@ -180,7 +180,7 @@ class PlaygroundBridge(ZerolanProtocolWsServer):
             if item.img_path is not None:
                 img_id = register_file(item.img_path)
             interactive = item.interactive
-            text = item.text if item.text is not None else "No text"
+            text = item.text if item.text is not None else "无文本"
             items.append(SelectionItem(id=idx, interactive=interactive, text=text, img_id=img_id))
         menu = ShowTopMenu(
             uuid=str(uuid.uuid4()),
